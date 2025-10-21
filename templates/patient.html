@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Rural Ambulance System - Patient</title>
+    <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        button { padding: 10px 20px; margin: 10px; font-size: 18px; }
+        .sos { background-color: #FF0000; color: white; border: none; border-radius: 50px; width: 100px; height: 100px; }
+        #status { margin: 20px 0; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Patient App</h1>
+    <button class="sos" onclick="sendSOS()">SOS</button>
+    <p id="status">Status: Normal</p>
+
+    <script>
+        const socket = io();
+
+        socket.on('connect', () => {
+            socket.emit('join', { role: 'patient' });
+        });
+
+        function sendSOS() {
+            fetch('/send_sos', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    console.log('SOS sent:', data);
+                    document.getElementById('status').textContent = 'Status: SOS Sent!';
+                });
+        }
+    </script>
+</body>
+</html>
